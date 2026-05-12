@@ -1,0 +1,947 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>RIIZE&BRIIE</title>9
+<link href="css/style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIIZE | EMOTIONAL POP</title>
+    
+</head>
+
+<body>
+
+<!-- 导航 -->
+<nav>
+    <div class="logo">RIIZE</div>
+    <ul class="menu">
+        <li><a href=" ">HOME</a ></li>
+        <li><a href="#member">MEMBER</a ></li>
+        <li><a href="#album">ALBUM</a ></li>
+        <li><a href="#gallery">GALLERY</a ></li>
+        <li><a href="#mv">MV</a ></li>
+		<li><a href="untitled1.html">
+		  <div class="star-icon"></div>
+		</a></li>
+    
+    </ul>
+</nav>
+
+<!-- 首屏 -->
+<section class="hero" id="home">
+    <h1>RIIZE</h1>
+    <p>EMOTIONAL POP · REAL TIME ODYSSEY</p >
+    <div class="down" onclick="document.querySelector('#member').scrollIntoView()">&nbsp;</div>
+</section>
+
+<!-- 成员 -->
+<section class="section" id="member">
+    <h2 class="title">MEMBER</h2>
+    <div class="member-box">
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.11.jpg" width="3000" height="4200" alt=""/></a>
+<div class="info">
+        <h3 class="name">SHOTARO</h3>
+                <p class="pos">Main Dance · Rap</p >
+          </div>
+      </div>
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.17.jpg" width="4200" height="3000" alt=""/></a>
+<div class="info">
+        <h3 class="name">EUNSEOK</h3>
+                <p class="pos">Leader · Vocal</p >
+          </div>
+      </div>
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.18.jpg" width="3000" height="4200" alt=""/></a>
+<div class="info">
+        <h3 class="name">SUNGCHAN</h3>
+                <p class="pos">Rap · Dance</p >
+          </div>
+      </div>
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.14.jpg" width="4200" height="3000" alt=""/></a>
+<div class="info">
+        <h3 class="name">WONBIN</h3>
+                <p class="pos">Visual · Vocal</p >
+          </div>
+      </div>
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.16.jpg" width="4200" height="3000" alt=""/></a>
+<div class="info">
+        <h3 class="name">SOHEE</h3>
+                <p class="pos">Vocal · Maknae</p >
+          </div>
+      </div>
+        <div class="card"> <a href="untitled2.html"><img src="imges/1.15.jpg" width="3000" height="4200" alt=""/></a>
+<div class="info">
+        <h3 class="name">ANTON</h3>
+                <p class="pos">Vocal · Maknae</p >
+          </div>
+      </div>
+    </div>
+</section>
+
+<!-- 专辑 -->
+<section class="section" id="album">
+    <h2 class="title">DISCOGRAPHY</h2>
+    <div class="album-wrap">
+        <div class="album">
+            <img src="imges/2.4.jpg" alt=""/>
+<h4>Get A Guitar</h4>
+            <p>2023.09.04</p >
+        </div>
+        <div class="album">
+          <img src="imges/2.3.jpg"  alt=""/>
+<h4>Love 119</h4>
+            <p>2024.01.05</p >
+        </div>
+        <div class="album">
+           <img src="imges/2.2.jpg" alt=""/>
+<h4>Impossible</h4>
+            <p>2024.04.03</p >
+        </div>
+        <div class="album">
+          <img src="imges/2.1.jpg" alt=""/>
+<h4>Boom Boom Bass</h4>
+            <p>2024.06.08</p >
+        </div>
+    </div>
+</section>
+
+<!-- 画廊 -->
+<section class="section" id="gallery">
+        <h2 class="title">GALLERY</h2>
+        <div class="gallery" id="galleryGrid">
+            <img src="imges/3.4.jpg" width="1280" height="1216" alt="Gallery 1" data-index="0"/>
+            <img src="imges/3.9.jpg" width="3000" height="4200" alt="Gallery 2" data-index="1"/>
+            <img src="imges/3.1.jpg" width="1280" height="1216" alt="Gallery 3" data-index="2"/>
+            <img src="imges/3.12.jpg" width="4200" height="3000" alt="Gallery 4" data-index="3"/>
+            <img src="imges/3.7.jpg" width="1280" height="1216" alt="Gallery 5" data-index="4"/>
+            <img src="imges/3.20.jpg" width="1280" height="1216" alt="Gallery 6" data-index="5"/>
+            <img src="imges/3.5.jpg" width="3000" height="4200" alt="Gallery 7" data-index="6"/>
+            <img src="imges/3.2.jpg" width="1280" height="1216" alt="Gallery 8" data-index="7"/>
+            <img src="imges/3.3.jpg" width="1280" height="1216" alt="Gallery 9" data-index="8"/>
+            <img src="imges/3.10.jpg" width="4200" height="3000" alt="Gallery 10" data-index="9"/>
+        </div>
+    </section>
+    <!-- ==================== MV（点击播放本地视频） ==================== -->
+    <section class="section" id="mv">
+        <h2 class="title">MUSIC VIDEO</h2>
+
+        <!-- 筛选按钮 -->
+        <div class="mv-filter-bar">
+            <button class="mv-filter-btn active" data-mv-filter="all">✦ ALL</button>
+            <button class="mv-filter-btn" data-mv-filter="title">TITLE TRACKS</button>
+            <button class="mv-filter-btn" data-mv-filter="bside">B-SIDE</button>
+            <button class="mv-filter-btn" data-mv-filter="special">SPECIAL</button>
+        </div>
+
+        <!-- MV卡片列表 -->
+        <div class="mv-box" id="mvBox"></div>
+    </section>
+
+    <!-- ==================== 视频播放器弹窗 ==================== -->
+    <div class="video-overlay" id="videoOverlay">
+        <button class="video-close-btn" id="videoCloseBtn" title="关闭 (ESC)">✕</button>
+        <div class="video-container">
+            <video id="videoPlayer" controls controlsList="nodownload" preload="metadata"></video>
+            <div class="video-info-bar">
+                <div class="video-info-left">
+                    <img class="video-thumbnail" id="videoThumbnail" src="" alt=""/>
+                    <div class="video-meta">
+                        <div class="video-title" id="videoTitle">MV Title</div>
+                        <div class="video-artist">RIIZE</div>
+                    </div>
+                </div>
+                <div class="video-controls-row">
+                    <button class="video-control-btn" id="videoPrevBtn">◀ 上一首</button>
+                    <button class="video-control-btn" id="videoNextBtn">下一首 ▶</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- 页脚 -->
+<footer>
+    © 2026 RIIZE FANPAGE
+</footer>
+	<!-- ==================== 图片浏览器（Lightbox） ==================== -->
+    <!-- 遮罩 -->
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <!-- 关闭按钮 -->
+        <button class="lightbox-close" id="lightboxClose" title="关闭 (ESC)">✕</button>
+        
+        <!-- 上一张 -->
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" title="上一张 (←)">‹</button>
+        
+        <!-- 图片容器 -->
+        <div class="lightbox-content" id="lightboxContent">
+            <img class="lightbox-image" id="lightboxImage" src="" alt=""/>
+        </div>
+        
+        <!-- 下一张 -->
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" title="下一张 (→)">›</button>
+        
+        <!-- 计数器 -->
+        <div class="lightbox-counter" id="lightboxCounter">1 / 10</div>
+        
+        <!-- 缩略图导航 -->
+        <div class="lightbox-thumbnails" id="lightboxThumbnails"></div>
+    </div>
+
+    <!-- ==================== Lightbox 脚本 ==================== -->
+    <script>
+        (function() {
+            // ============ 收集画廊所有图片 ============
+            const galleryImages = Array.from(document.querySelectorAll('#galleryGrid img'));
+            
+            // 当前索引
+            let currentIndex = 0;
+            let isOpen = false;
+
+            // ============ DOM 元素 ============
+            const overlay = document.getElementById('lightboxOverlay');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxContent = document.getElementById('lightboxContent');
+            const counter = document.getElementById('lightboxCounter');
+            const thumbnailsContainer = document.getElementById('lightboxThumbnails');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+            const closeBtn = document.getElementById('lightboxClose');
+
+            // ============ 打开图片浏览器 ============
+            function openLightbox(index) {
+                if (isOpen && currentIndex === index) return;
+                
+                currentIndex = index;
+                isOpen = true;
+                
+                updateImage();
+                updateCounter();
+                updateThumbnails();
+                
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // ============ 关闭 ============
+            function closeLightbox() {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                isOpen = false;
+            }
+
+            // ============ 更新图片 ============
+            function updateImage(direction) {
+                const img = galleryImages[currentIndex];
+                if (!img) return;
+                
+                lightboxImage.src = img.src;
+                lightboxImage.alt = img.alt || `Gallery ${currentIndex + 1}`;
+                
+                // 滑动动画
+                if (direction) {
+                    lightboxContent.classList.remove('sliding-left', 'sliding-right');
+                    void lightboxContent.offsetWidth; // 强制回流
+                    const animClass = direction === 'prev' ? 'sliding-right' : 'sliding-left';
+                    lightboxContent.classList.add(animClass);
+                    setTimeout(() => lightboxContent.classList.remove(animClass), 300);
+                }
+            }
+
+            // ============ 更新计数器 ============
+            function updateCounter() {
+                counter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+            }
+
+            // ============ 更新缩略图导航 ============
+            function updateThumbnails() {
+                thumbnailsContainer.innerHTML = galleryImages.map((img, i) => `
+                    <img 
+                        class="lightbox-thumb ${i === currentIndex ? 'active' : ''}" 
+                        src="${img.src}" 
+                        alt="缩略图 ${i + 1}"
+                        data-index="${i}"
+                        onclick="window._jumpToImage(${i})"
+                    />
+                `).join('');
+                
+                // 滚动到当前缩略图
+                const activeThumb = thumbnailsContainer.querySelector('.lightbox-thumb.active');
+                if (activeThumb) {
+                    activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            }
+
+            // ============ 导航 ============
+            function goToPrev() {
+                if (!isOpen) return;
+                currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+                updateImage('prev');
+                updateCounter();
+                updateThumbnails();
+            }
+
+            function goToNext() {
+                if (!isOpen) return;
+                currentIndex = (currentIndex + 1) % galleryImages.length;
+                updateImage('next');
+                updateCounter();
+                updateThumbnails();
+            }
+
+            function jumpToImage(index) {
+                if (!isOpen || index === currentIndex) return;
+                const direction = index > currentIndex ? 'next' : 'prev';
+                currentIndex = index;
+                updateImage(direction);
+                updateCounter();
+                updateThumbnails();
+            }
+
+            // ============ 事件绑定 ============
+            
+            // 点击画廊图片
+            galleryImages.forEach((img, index) => {
+                img.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openLightbox(index);
+                });
+                // 添加手型光标（如果还没有）
+                img.style.cursor = 'pointer';
+            });
+
+            // 上一张/下一张按钮
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                goToPrev();
+            });
+
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                goToNext();
+            });
+
+            // 关闭按钮
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeLightbox();
+            });
+
+            // 点击遮罩关闭
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    closeLightbox();
+                }
+            });
+
+            // 键盘快捷键
+            document.addEventListener('keydown', function(e) {
+                if (!isOpen) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        e.preventDefault();
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        goToPrev();
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        goToNext();
+                        break;
+                }
+            });
+
+            // 触摸滑动（移动端）
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            overlay.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            overlay.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        goToNext(); // 左滑 = 下一张
+                    } else {
+                        goToPrev(); // 右滑 = 上一张
+                    }
+                }
+            });
+
+            // ============ 全局函数 ============
+            window._jumpToImage = jumpToImage;
+
+            console.log('🖼️ 画廊图片浏览器已就绪');
+            console.log('   - 点击图片放大查看');
+            console.log('   - ← → 方向键翻页');
+            console.log('   - ESC 关闭');
+            console.log('   - 底部缩略图快速跳转');
+            console.log('   - 移动端支持触摸滑动');
+        })();
+    </script>
+<script>
+// ==================== MV数据配置 ====================
+// 👇 在这里修改封面图和视频路径
+const mvData = [
+    {
+        id: 1,
+        title: "Get A Guitar",
+        category: "title",
+        thumbnail: "imges/4.12.jpeg",   // ← 封面图路径
+        video: "videos/get-a-guitar.mp4",        // ← 视频文件路径
+        info: "Debut Single · 2023.09.04"
+    },
+    {
+        id: 2,
+        title: "Love 119",
+        category: "title",
+        thumbnail: "imges/4.13.jpeg",
+        video: "videos/love-119.mp4",
+        info: "Winter Special · 2024.01.05"
+    },
+    {
+        id: 3,
+        title: "Impossible",
+        category: "title",
+        thumbnail: "imges/4.14.jpeg",
+        video: "videos/impossible.mp4",
+        info: "Pre-Release · 2024.04.03"
+    },
+    {
+        id: 4,
+        title: "Boom Boom Bass",
+        category: "title",
+        thumbnail: "imges/4.10.jpeg",
+        video: "videos/boom-boom-bass.mp4",
+        info: "Mini Album · 2024.06.08"
+    },
+    {
+        id: 5,
+        title: "Siren",
+        category: "bside",
+        thumbnail: "imges/4.15.jpeg",
+        video: "videos/siren.mp4",
+        info: "Performance Video · 2024.04.18"
+    },
+    {
+        id: 6,
+        title: "Get A Guitar (Dance Practice)",
+        category: "special",
+        thumbnail: "imges/4.16.jpeg",
+        video: "videos/gag.mp4",
+        info: "Dance Practice · 2023.10.12"
+    },
+	
+	   {
+        id: 7,
+        title: "One Kiss",
+        category: "title",
+        thumbnail: "imges/4.11.jpeg",   // ← 封面图路径
+        video: "videos/one kiss.mp4",        // ← 视频文件路径
+        info: "Debut Single · 2024.4.28"
+    },
+	   {
+        id: 8,
+        title: "Memories",
+        category: "title",
+        thumbnail: "imges/4.17.jpeg",   // ← 封面图路径
+        video: "videos/memories.mp4",        // ← 视频文件路径
+        info: "Debut Single · 2023.08.21"
+    }
+];
+
+let currentMVIndex = 0;
+let videoFilter = 'all';
+let currentMVList = [];
+
+// ==================== 渲染MV卡片 ====================
+function renderMVList(filter) {
+    const mvBox = document.getElementById('mvBox');
+    const filtered = filter === 'all' 
+        ? mvData 
+        : mvData.filter(function(mv) { return mv.category === filter; });
+
+    if (filtered.length === 0) {
+        mvBox.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:#888;letter-spacing:2px;"><span style="font-size:48px;display:block;margin-bottom:16px;">🎬</span>该分类暂无MV<br><span style="font-size:12px;">敬请期待更多内容</span></div>';
+        return;
+    }
+
+    mvBox.innerHTML = filtered.map(function(mv) {
+        return '<div class="mv-card" data-mv-id="' + mv.id + '">' +
+            '<img src="' + mv.thumbnail + '" alt="' + mv.title + '"/>' +
+            '<div class="play-icon"></div>' +
+            '<div class="mv-info-text">' +
+                '<div class="mv-card-title">' + mv.title + '</div>' +
+                '<div class="mv-card-info">' + mv.info + '</div>' +
+            '</div>' +
+        '</div>';
+    }).join('');
+
+    // 绑定点击事件
+    var cards = mvBox.querySelectorAll('.mv-card');
+    cards.forEach(function(card) {
+        card.addEventListener('click', function() {
+            var id = parseInt(this.getAttribute('data-mv-id'));
+            playMV(id);
+        });
+    });
+}
+
+// ==================== 视频播放器 ====================
+var videoOverlay = document.getElementById('videoOverlay');
+var videoPlayer = document.getElementById('videoPlayer');
+var videoTitle = document.getElementById('videoTitle');
+var videoThumbnail = document.getElementById('videoThumbnail');
+
+function playMV(mvID) {
+    var mv = mvData.find(function(m) { return m.id === mvID; });
+    if (!mv) return;
+
+    currentMVList = videoFilter === 'all' 
+        ? mvData 
+        : mvData.filter(function(m) { return m.category === videoFilter; });
+    currentMVIndex = currentMVList.findIndex(function(m) { return m.id === mvID; });
+
+    videoPlayer.src = mv.video;
+    videoTitle.textContent = mv.title;
+    videoThumbnail.src = mv.thumbnail;
+
+    videoOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    videoPlayer.play().catch(function() {});
+    updateNavButtons();
+}
+
+function closeVideo() {
+    videoPlayer.pause();
+    videoPlayer.src = '';
+    videoOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function playPrevVideo() {
+    if (currentMVList.length === 0) return;
+    currentMVIndex = (currentMVIndex - 1 + currentMVList.length) % currentMVList.length;
+    var mv = currentMVList[currentMVIndex];
+    videoPlayer.src = mv.video;
+    videoTitle.textContent = mv.title;
+    videoThumbnail.src = mv.thumbnail;
+    updateNavButtons();
+    videoPlayer.play().catch(function() {});
+}
+
+function playNextVideo() {
+    if (currentMVList.length === 0) return;
+    currentMVIndex = (currentMVIndex + 1) % currentMVList.length;
+    var mv = currentMVList[currentMVIndex];
+    videoPlayer.src = mv.video;
+    videoTitle.textContent = mv.title;
+    videoThumbnail.src = mv.thumbnail;
+    updateNavButtons();
+    videoPlayer.play().catch(function() {});
+}
+
+function updateNavButtons() {
+    var prevBtn = document.getElementById('videoPrevBtn');
+    var nextBtn = document.getElementById('videoNextBtn');
+    if (currentMVList.length <= 1) {
+        prevBtn.style.opacity = '0.4';
+        nextBtn.style.opacity = '0.4';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+    } else {
+        prevBtn.style.opacity = '1';
+        nextBtn.style.opacity = '1';
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+    }
+}
+
+// ==================== 事件绑定 ====================
+document.getElementById('videoCloseBtn').addEventListener('click', closeVideo);
+videoOverlay.addEventListener('click', function(e) {
+    if (e.target === videoOverlay) closeVideo();
+});
+document.getElementById('videoPrevBtn').addEventListener('click', playPrevVideo);
+document.getElementById('videoNextBtn').addEventListener('click', playNextVideo);
+
+// 视频播完自动切下一首
+videoPlayer.addEventListener('ended', function() {
+    if (currentMVList.length > 1) playNextVideo();
+});
+
+// 快捷键
+document.addEventListener('keydown', function(e) {
+    if (!videoOverlay.classList.contains('active')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeVideo(); }
+});
+
+// ==================== 筛选按钮 ====================
+var filterBtns = document.querySelectorAll('.mv-filter-btn');
+filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        videoFilter = this.getAttribute('data-mv-filter');
+        renderMVList(videoFilter);
+    });
+});
+
+// ==================== 初始化 ====================
+renderMVList('all');
+</script>
+	    <!-- ==================== BGM 音乐播放器 ==================== -->
+    <div class="bgm-player" id="bgmPlayer">
+        <!-- 收起状态的小按钮 -->
+        <button class="bgm-toggle" id="bgmToggle" title="播放音乐">
+            <span class="bgm-icon">🎵</span>
+        </button>
+
+        <!-- 展开的播放器面板 -->
+        <div class="bgm-panel" id="bgmPanel">
+            <div class="bgm-panel-header">
+                <span class="bgm-panel-title">🎵 RIIZE BGM</span>
+                <button class="bgm-panel-close" id="bgmPanelClose">×</button>
+            </div>
+
+            <!-- 当前播放信息 -->
+            <div class="bgm-now-playing">
+                <div class="bgm-cover" id="bgmCover">🎵</div>
+                <div class="bgm-info">
+                    <div class="bgm-song-title" id="bgmSongTitle">选择一首歌</div>
+                    <div class="bgm-song-artist">RIIZE</div>
+                </div>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="bgm-progress-wrap">
+                <div class="bgm-progress-bar" id="bgmProgressBar">
+                    <div class="bgm-progress-fill" id="bgmProgressFill"></div>
+                </div>
+                <div class="bgm-time">
+                    <span id="bgmCurrentTime">00:00</span>
+                    <span id="bgmDuration">00:00</span>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="bgm-controls">
+                <button class="bgm-ctrl-btn" id="bgmPrevBtn" title="上一首">⏮</button>
+                <button class="bgm-ctrl-btn bgm-play-btn" id="bgmPlayBtn" title="播放/暂停">▶</button>
+                <button class="bgm-ctrl-btn" id="bgmNextBtn" title="下一首">⏭</button>
+            </div>
+
+            <!-- 音量 -->
+            <div class="bgm-volume-wrap">
+                <span class="bgm-volume-icon">🔊</span>
+                <input type="range" class="bgm-volume-slider" id="bgmVolume" min="0" max="100" value="50" />
+            </div>
+
+            <!-- 播放列表 -->
+            <div class="bgm-playlist">
+                <div class="bgm-playlist-title">播放列表</div>
+                <div class="bgm-playlist-items" id="bgmPlaylist"></div>
+            </div>
+
+            <!-- 播放模式 -->
+            <div class="bgm-mode-row">
+                <button class="bgm-mode-btn active" data-mode="loop" id="bgmModeLoop" title="列表循环">🔁 列表循环</button>
+                <button class="bgm-mode-btn" data-mode="single" id="bgmModeSingle" title="单曲循环">🔂 单曲循环</button>
+                <button class="bgm-mode-btn" data-mode="shuffle" id="bgmModeShuffle" title="随机播放">🔀 随机播放</button>
+            </div>
+        </div>
+
+        <!-- 隐藏的音频元素 -->
+        <audio id="bgmAudio" preload="metadata"></audio>
+    </div>
+	<script>
+// ==================== BGM 播放器 ====================
+(function() {
+    // ========== 歌单数据（在这里修改歌曲） ==========
+    const playlist = [
+        {
+            title: "Get A Guitar",
+            artist: "RIIZE",
+            src: "music/gag.mp3",   // ← 音乐文件路径
+            cover: "🎸"
+        },
+        {
+            title: "Love 119",
+            artist: "RIIZE",
+            src: "music/119.mp3",
+            cover: "💗"
+        },
+        {
+            title: "Impossible",
+            artist: "RIIZE",
+            src: "music/impossible.mp3",
+            cover: "✨"
+        },
+        {
+            title: "Boom Boom Bass",
+            artist: "RIIZE",
+            src: "music/boom-boom-bass.mp3", 
+            cover: "🎵"
+        },
+        {
+            title: "One Kiss",
+            artist: "RIIZE",
+            src: "music/one kiss.mp3",
+            cover: "💓"
+        },
+        {
+            title: "Memories",
+            artist: "RIIZE",
+            src: "music/memories.mp3",
+            cover: "☁️"
+        }
+    ];
+
+    // ========== 状态 ==========
+    let currentIndex = 0;
+    let isPlaying = false;
+    let playMode = 'loop'; // 'loop' | 'single' | 'shuffle'
+    let shuffleOrder = [];
+
+    // ========== DOM ==========
+    const audio = document.getElementById('bgmAudio');
+    const bgmPlayer = document.getElementById('bgmPlayer');
+    const bgmToggle = document.getElementById('bgmToggle');
+    const bgmPanel = document.getElementById('bgmPanel');
+    const bgmPanelClose = document.getElementById('bgmPanelClose');
+    const bgmPlayBtn = document.getElementById('bgmPlayBtn');
+    const bgmPrevBtn = document.getElementById('bgmPrevBtn');
+    const bgmNextBtn = document.getElementById('bgmNextBtn');
+    const bgmProgressBar = document.getElementById('bgmProgressBar');
+    const bgmProgressFill = document.getElementById('bgmProgressFill');
+    const bgmCurrentTime = document.getElementById('bgmCurrentTime');
+    const bgmDuration = document.getElementById('bgmDuration');
+    const bgmVolume = document.getElementById('bgmVolume');
+    const bgmSongTitle = document.getElementById('bgmSongTitle');
+    const bgmCover = document.getElementById('bgmCover');
+    const bgmPlaylist = document.getElementById('bgmPlaylist');
+    const bgmModeLoop = document.getElementById('bgmModeLoop');
+    const bgmModeSingle = document.getElementById('bgmModeSingle');
+    const bgmModeShuffle = document.getElementById('bgmModeShuffle');
+
+    // ========== 初始化 ==========
+    audio.volume = 0.5;
+    renderPlaylist();
+
+    // ========== 加载歌曲 ==========
+    function loadSong(index) {
+        currentIndex = index;
+        const song = playlist[index];
+        audio.src = song.src;
+        bgmSongTitle.textContent = song.title;
+        bgmCover.textContent = song.cover;
+        renderPlaylist();
+        if (isPlaying) {
+            audio.play().catch(function() {});
+        }
+    }
+
+    // ========== 播放/暂停 ==========
+    function togglePlay() {
+        if (isPlaying) {
+            audio.pause();
+        } else {
+            audio.play().catch(function() {});
+        }
+    }
+
+    audio.addEventListener('play', function() {
+        isPlaying = true;
+        bgmPlayer.classList.add('playing');
+        bgmPlayBtn.textContent = '⏸';
+    });
+
+    audio.addEventListener('pause', function() {
+        isPlaying = false;
+        bgmPlayer.classList.remove('playing');
+        bgmPlayBtn.textContent = '▶';
+    });
+
+    // ========== 上一首/下一首 ==========
+    function playPrev() {
+        let prevIndex;
+        if (playMode === 'shuffle') {
+            const idx = shuffleOrder.indexOf(currentIndex);
+            if (idx > 0) {
+                prevIndex = shuffleOrder[idx - 1];
+            } else {
+                prevIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+            }
+        } else {
+            prevIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+        }
+        loadSong(prevIndex);
+        if (isPlaying || audio.paused === false) {
+            audio.play().catch(function() {});
+        }
+    }
+
+    function playNext() {
+        let nextIndex;
+        if (playMode === 'shuffle') {
+            const idx = shuffleOrder.indexOf(currentIndex);
+            if (idx < shuffleOrder.length - 1) {
+                nextIndex = shuffleOrder[idx + 1];
+            } else {
+                generateShuffle();
+                nextIndex = shuffleOrder[0];
+            }
+        } else if (playMode === 'single') {
+            nextIndex = currentIndex;
+        } else {
+            nextIndex = (currentIndex + 1) % playlist.length;
+        }
+        loadSong(nextIndex);
+        if (isPlaying || audio.paused === false) {
+            audio.play().catch(function() {});
+        }
+    }
+
+    audio.addEventListener('ended', function() {
+        playNext();
+    });
+
+    // ========== 随机播放 ==========
+    function generateShuffle() {
+        shuffleOrder = playlist.map(function(_, i) { return i; });
+        for (let i = shuffleOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffleOrder[i], shuffleOrder[j]] = [shuffleOrder[j], shuffleOrder[i]];
+        }
+    }
+    generateShuffle();
+
+    // ========== 进度条 ==========
+    audio.addEventListener('timeupdate', function() {
+        const percent = (audio.currentTime / audio.duration) * 100 || 0;
+        bgmProgressFill.style.width = percent + '%';
+        bgmCurrentTime.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', function() {
+        bgmDuration.textContent = formatTime(audio.duration);
+    });
+
+    bgmProgressBar.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = percent * audio.duration;
+    });
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return '00:00';
+        const min = Math.floor(seconds / 60);
+        const sec = Math.floor(seconds % 60);
+        return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+    }
+
+    // ========== 音量 ==========
+    bgmVolume.addEventListener('input', function() {
+        audio.volume = this.value / 100;
+        const icon = document.querySelector('.bgm-volume-icon');
+        if (this.value == 0) icon.textContent = '🔇';
+        else if (this.value < 50) icon.textContent = '🔉';
+        else icon.textContent = '🔊';
+    });
+
+    // ========== 播放模式 ==========
+    function setMode(mode) {
+        playMode = mode;
+        bgmModeLoop.classList.remove('active');
+        bgmModeSingle.classList.remove('active');
+        bgmModeShuffle.classList.remove('active');
+        if (mode === 'loop') bgmModeLoop.classList.add('active');
+        if (mode === 'single') bgmModeSingle.classList.add('active');
+        if (mode === 'shuffle') {
+            bgmModeShuffle.classList.add('active');
+            generateShuffle();
+        }
+    }
+
+    bgmModeLoop.addEventListener('click', function() { setMode('loop'); });
+    bgmModeSingle.addEventListener('click', function() { setMode('single'); });
+    bgmModeShuffle.addEventListener('click', function() { setMode('shuffle'); });
+
+    // ========== 播放列表 ==========
+    function renderPlaylist() {
+        bgmPlaylist.innerHTML = playlist.map(function(song, i) {
+            const isActive = i === currentIndex;
+            return '<div class="bgm-playlist-item' + (isActive ? ' active' : '') + '" data-index="' + i + '">' +
+                '<span class="pl-num">' + (i + 1) + '</span>' +
+                '<span class="pl-playing-icon">▶</span>' +
+                '<span>' + song.title + '</span>' +
+            '</div>';
+        }).join('');
+
+        // 绑定点击
+        bgmPlaylist.querySelectorAll('.bgm-playlist-item').forEach(function(item) {
+            item.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                loadSong(index);
+                audio.play().catch(function() {});
+            });
+        });
+    }
+
+    // ========== 面板开关 ==========
+    bgmToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = bgmPanel.classList.contains('show');
+        if (isOpen) {
+            bgmPanel.classList.remove('show');
+        } else {
+            bgmPanel.classList.add('show');
+        }
+    });
+
+    bgmPanelClose.addEventListener('click', function() {
+        bgmPanel.classList.remove('show');
+    });
+
+    // 点击页面其他地方关闭
+    document.addEventListener('click', function(e) {
+        if (!bgmPlayer.contains(e.target)) {
+            bgmPanel.classList.remove('show');
+        }
+    });
+
+    // ========== 按钮事件 ==========
+    bgmPlayBtn.addEventListener('click', togglePlay);
+    bgmPrevBtn.addEventListener('click', playPrev);
+    bgmNextBtn.addEventListener('click', playNext);
+
+    // ========== 键盘快捷键 ==========
+    document.addEventListener('keydown', function(e) {
+        // 空格键控制播放/暂停（不在输入框内时）
+        if (e.key === ' ' && document.activeElement === document.body) {
+            e.preventDefault();
+            togglePlay();
+        }
+    });
+
+    console.log('🎵 BGM播放器已就绪');
+    console.log('   - 点击右下角音符图标展开');
+    console.log('   - 支持列表循环/单曲循环/随机播放');
+    console.log('   - 空格键播放/暂停');
+})();
+</script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>无标题文档</title>
+</head>
+
+<body>    
+	<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRIIZE ZONE | RIIZE FANPAGE</title>
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <style>
+        /* ========== 留言板专属样式 ========== */
+        
+        /* 页面整体容器 */
+        .briize-wrapper {
+            padding: 140px 5% 80px;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* 头部区域 */
+        .briize-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .briize-header .zone-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .briize-header h1 {
+            font-size: 42px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .briize-header .subtitle {
+            color: var(--gray);
+            font-size: 14px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        .briize-header .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--point);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 留言表单卡片 */
+        .message-form-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px 32px;
+            margin-bottom: 40px;
+            transition: 0.35s;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .message-form-card:hover {
+            border-color: rgba(180, 200, 225, 0.35);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-title {
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .form-subtitle {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--point);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 14px;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            transition: 0.3s;
+            outline: none;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--point);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 20px rgba(180, 200, 225, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 15px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border: 1px solid var(--point);
+            background: transparent;
+            color: var(--point);
+            font-weight: 600;
+            transition: 0.35s;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: rgba(180, 200, 225, 0.08);
+            box-shadow: 0 6px 24px rgba(180, 200, 225, 0.1);
+            letter-spacing: 5px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 通知提示 */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--card);
+            border: 1px solid var(--point);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 9999;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 留言列表 */
+        .messages-section {
+            animation: fadeUp 0.6s ease 0.4s both;
+        }
+
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .messages-header h2 {
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .messages-count {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        .messages-count span {
+            color: var(--point);
+            font-weight: 600;
+        }
+
+        /* 单条留言卡片 */
+        .message-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 16px;
+            transition: 0.3s;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .message-card:hover {
+            border-color: rgba(180, 200, 225, 0.3);
+            transform: translateX(4px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .avatar-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        .message-card:hover .avatar-circle {
+            border-color: var(--point);
+            box-shadow: 0 0 16px rgba(180, 200, 225, 0.15);
+        }
+
+        .message-info {
+            flex: 1;
+        }
+
+        .message-nickname {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .message-like {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.2s;
+            color: var(--gray);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .message-like:hover {
+            color: var(--point);
+        }
+
+        .message-like .heart {
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .message-like.liked .heart {
+            animation: heartPop 0.4s ease;
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.4); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .message-content {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            padding-left: 56px;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        /* 页脚 */
+        .briize-footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 2px;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 40px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .briize-wrapper {
+                padding: 120px 4% 60px;
+            }
+
+            .briize-header h1 {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+
+            .message-form-card {
+                padding: 24px 18px;
+            }
+
+            .message-card {
+                padding: 18px 16px;
+            }
+
+            .message-content {
+                padding-left: 0;
+                margin-top: 10px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+
+            .submit-btn {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏（复用现有结构） ==================== -->
+    <nav>
+        <div class="logo">RIIZE</div>
+        <ul class="menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="index.html#member">MEMBER</a></li>
+            <li><a href="index.html#album">ALBUM</a></li>
+            <li><a href="index.html#gallery">GALLERY</a></li>
+            <li><a href="index.html#mv">MV</a></li>
+            <li><a href="untitled1.html">
+                <div class="star-icon"></div>
+            </a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== Toast 提示 ==================== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================== 留言板主体 ==================== -->
+    <div class="briize-wrapper">
+
+        <!-- 头部 -->
+        <div class="briize-header">
+            <span class="zone-icon">💬</span>
+            <h1>BRIIZE ZONE</h1>
+            <p class="subtitle">
+                这里是属于 BRIIZE 的空间<br>
+                留下你想对 RIIZE 说的话吧
+            </p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- 留言表单 -->
+        <div class="message-form-card">
+            <h3 class="form-title">✦ LEAVE A MESSAGE</h3>
+            <p class="form-subtitle">每条留言都是珍贵的应援</p>
+
+            <div class="form-group">
+                <label>昵称</label>
+                <input 
+                    type="text" 
+                    id="nicknameInput" 
+                    placeholder="你的名字（2-12个字符）" 
+                    maxlength="12"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>留言内容</label>
+                <textarea 
+                    id="messageInput" 
+                    placeholder="写下你想说的话...（最多300字）" 
+                    maxlength="300"
+                ></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span> / 300
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">
+                ✦ SEND MESSAGE ✦
+            </button>
+        </div>
+
+        <!-- 留言列表 -->
+        <div class="messages-section">
+            <div class="messages-header">
+                <h2>✦ MESSAGES</h2>
+                <p class="messages-count">
+                    共 <span id="messageCount">0</span> 条留言
+                </p>
+            </div>
+
+            <div id="messagesContainer">
+                <!-- 动态渲染留言 -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== 页脚 ==================== -->
+    <div class="briize-footer">
+        © 2026 RIIZE FANPAGE · BRIIZE ZONE
+    </div>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        (function() {
+            // ============ 预设留言数据 ============
+            const presetMessages = [
+                {
+                    nickname: "星之布里",
+                    content: "RIIZE的每一首歌都让我感受到了EMOTIONAL POP的力量。从Get A Guitar到Boom Boom Bass，一路陪伴真的很幸福。",
+                    time: "2026-05-06 21:32",
+                    likes: 127,
+                    liked: false,
+                    avatar: "🌟"
+                },
+                {
+                    nickname: "将太郎的舞鞋",
+                    content: "SHOTARO跳舞的时候真的在发光！练习室的每一帧都值得珍藏。永远支持你！",
+                    time: "2026-05-06 18:15",
+                    likes: 89,
+                    liked: false,
+                    avatar: "🩰"
+                },
+                {
+                    nickname: "银硕向日葵",
+                    content: "队长的温柔是最强大的力量。谢谢你一直照顾着成员们，也温暖着我们BRIIZE的心。",
+                    time: "2026-05-05 22:08",
+                    likes: 203,
+                    liked: false,
+                    avatar: "🌻"
+                },
+                {
+                    nickname: "成灿的微笑",
+                    content: "看到成灿的笑容，所有烦恼都消失了。你就是我们的阳光！",
+                    time: "2026-05-05 14:40",
+                    likes: 156,
+                    liked: false,
+                    avatar: "☀️"
+                },
+                {
+                    nickname: "元彬的月光",
+                    content: "元彬的声音有一种让人安静下来的魔力。期待更多的翻唱和舞台。",
+                    time: "2026-05-04 20:55",
+                    likes: 178,
+                    liked: false,
+                    avatar: "🌙"
+                },
+                {
+                    nickname: "炤熙小太阳",
+                    content: "SOHEE的高音每一次都能穿透心脏。你是天生属于舞台的人！",
+                    time: "2026-05-04 11:23",
+                    likes: 94,
+                    liked: false,
+                    avatar: "⭐"
+                },
+                {
+                    nickname: "ANTON成长日记",
+                    content: "看着ANTON一点点进步真的很感动。忙内的未来无限可能！",
+                    time: "2026-05-03 16:07",
+                    likes: 112,
+                    liked: false,
+                    avatar: "🌱"
+                },
+            ];
+
+            // ============ 状态管理 ============
+            // 从 localStorage 读取留言，没有则用预设数据
+            let messages = [];
+            const STORAGE_KEY = 'briize_zone_messages';
+
+            function loadMessages() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    try {
+                        messages = JSON.parse(stored);
+                    } catch (e) {
+                        messages = [...presetMessages];
+                    }
+                } else {
+                    messages = [...presetMessages];
+                    saveMessages();
+                }
+            }
+
+            function saveMessages() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+            }
+
+            // ============ DOM 元素 ============
+            const nicknameInput = document.getElementById('nicknameInput');
+            const messageInput = document.getElementById('messageInput');
+            const submitBtn = document.getElementById('submitBtn');
+            const messagesContainer = document.getElementById('messagesContainer');
+            const charCount = document.getElementById('charCount');
+            const messageCountSpan = document.getElementById('messageCount');
+            const toast = document.getElementById('toast');
+
+            // ============ Toast 提示 ============
+            let toastTimer;
+            function showToast(text) {
+                toast.textContent = text;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            // ============ 字数统计 ============
+            messageInput.addEventListener('input', function() {
+                const len = this.value.length;
+                charCount.textContent = len;
+                if (len >= 280) {
+                    charCount.style.color = '#c9a87c';
+                } else if (len >= 250) {
+                    charCount.style.color = '#d4c07a';
+                } else {
+                    charCount.style.color = '';
+                }
+            });
+
+            // ============ 生成随机头像表情 ============
+            const avatarEmojis = [
+                '🌟', '✨', '💫', '⭐', '🌙', '☀️', '🌸', '🪐',
+                '🎵', '🎤', '💜', '🩵', '🤍', '🖤', '💿', '🎸',
+                '🐣', '🐱', '🐰', '🦊', '🐻', '🐶', '🌿', '🍀'
+            ];
+
+            function getRandomAvatar() {
+                return avatarEmojis[Math.floor(Math.random() * avatarEmojis.length)];
+            }
+
+            // ============ 格式化时间 ============
+            function formatTime() {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                return `${year}-${month}-${day} ${hours}:${minutes}`;
+            }
+
+            // ============ 提交留言 ============
+            function submitMessage() {
+                const nickname = nicknameInput.value.trim();
+                const content = messageInput.value.trim();
+
+                // 验证昵称
+                if (!nickname) {
+                    showToast('⚠ 请输入你的昵称');
+                    nicknameInput.focus();
+                    return;
+                }
+                if (nickname.length < 2) {
+                    showToast('⚠ 昵称至少需要2个字符');
+                    nicknameInput.focus();
+                    return;
+                }
+
+                // 验证留言
+                if (!content) {
+                    showToast('⚠ 请输入留言内容');
+                    messageInput.focus();
+                    return;
+                }
+                if (content.length < 2) {
+                    showToast('⚠ 留言至少需要2个字符');
+                    messageInput.focus();
+                    return;
+                }
+
+                // 创建新留言
+                const newMessage = {
+                    nickname: nickname,
+                    content: content,
+                    time: formatTime(),
+                    likes: 0,
+                    liked: false,
+                    avatar: getRandomAvatar(),
+                };
+
+                // 添加到数组最前面
+                messages.unshift(newMessage);
+                saveMessages();
+
+                // 清空表单
+                nicknameInput.value = '';
+                messageInput.value = '';
+                charCount.textContent = '0';
+                charCount.style.color = '';
+
+                // 重新渲染
+                renderMessages();
+                showToast('✨ 留言发送成功！');
+            }
+
+            // ============ 点赞功能 ============
+            function toggleLike(index) {
+                if (messages[index].liked) {
+                    messages[index].likes--;
+                    messages[index].liked = false;
+                } else {
+                    messages[index].likes++;
+                    messages[index].liked = true;
+                }
+                saveMessages();
+                renderMessages();
+            }
+
+            // ============ 渲染留言列表 ============
+            function renderMessages() {
+                if (messages.length === 0) {
+                    messagesContainer.innerHTML = `
+                        <div class="empty-state">
+                            <span class="empty-icon">📭</span>
+                            还没有留言<br>
+                            成为第一个留言的 BRIIZE 吧！
+                        </div>
+                    `;
+                } else {
+                    messagesContainer.innerHTML = messages.map((msg, index) => `
+                        <div class="message-card" style="animation-delay: ${index * 0.06}s;">
+                            <div class="message-top">
+                                <div class="avatar-circle">${msg.avatar}</div>
+                                <div class="message-info">
+                                    <div class="message-nickname">${escapeHTML(msg.nickname)}</div>
+                                    <div class="message-time">${msg.time}</div>
+                                </div>
+                                <div class="message-like ${msg.liked ? 'liked' : ''}" 
+                                     onclick="window.toggleLike(${index})">
+                                    <span class="heart">${msg.liked ? '❤️' : '🤍'}</span>
+                                    <span>${msg.likes}</span>
+                                </div>
+                            </div>
+                            <div class="message-content">${escapeHTML(msg.content)}</div>
+                        </div>
+                    `).join('');
+                }
+
+                // 更新计数
+                messageCountSpan.textContent = messages.length;
+            }
+
+            // ============ XSS 防护：转义 HTML ============
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // ============ 暴露点赞到全局 ============
+            window.toggleLike = toggleLike;
+
+            // ============ 事件绑定 ============
+            submitBtn.addEventListener('click', submitMessage);
+
+            // 键盘快捷键：Ctrl+Enter 提交
+            messageInput.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    submitMessage();
+                }
+            });
+
+            nicknameInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    messageInput.focus();
+                }
+            });
+
+            // ============ 初始化 ============
+            function init() {
+                loadMessages();
+                renderMessages();
+                updateCount();
+            }
+
+            function updateCount() {
+                messageCountSpan.textContent = messages.length;
+            }
+
+            init();
+
+            console.log('💬 BRIIZE ZONE 留言板已就绪');
+            console.log('   - 留言数据保存在浏览器本地存储');
+            console.log('   - 按 Ctrl+Enter 快速提交留言');
+            console.log('   - 点击 🤍 / ❤️ 点赞留言');
+        })();
+    </script>
+
+</body>
+</html>
+</body>
+</html>

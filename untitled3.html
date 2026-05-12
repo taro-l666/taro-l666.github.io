@@ -1,0 +1,1026 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>无标题文档</title>
+</head>
+
+<body>
+	<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE LITTLE RIIZE | 官方玩偶乐园</title>
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <style>
+        /* ========== 乐园专属样式 ========== */
+        :root {
+            --bg: #111;
+            --card: #1a1a1a;
+            --white: #fff;
+            --gray: #888;
+            --point: #d4e0ed;
+            --line: #333;
+            --pink: #ffb6c1;
+            --mint: #b8e6d0;
+            --yellow: #ffe5a0;
+            --lavender: #d4c5f0;
+            --peach: #ffd4b8;
+            --sky: #b8d8f0;
+        }
+
+        .park-wrapper {
+            padding: 140px 5% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* ========== 头部 ========== */
+        .park-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.25); }
+            80% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        .park-logo {
+            font-size: 70px;
+            display: block;
+            margin-bottom: 8px;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .park-header h1 {
+            font-size: 44px;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, var(--pink), var(--mint), var(--yellow), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .park-header .subtitle {
+            color: var(--gray);
+            font-size: 14px;
+            letter-spacing: 3px;
+        }
+
+        /* ========== 收集进度条 ========== */
+        .collection-bar {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: 20px;
+            padding: 20px 28px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .collection-dots {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .collection-dot {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px dashed var(--line);
+            background: rgba(255,255,255,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .collection-dot.collected {
+            border-style: solid;
+            border-color: var(--point);
+            background: rgba(180,200,225,0.1);
+            animation: popIn 0.6s ease;
+            cursor: pointer;
+        }
+
+        .collection-dot.collected:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 24px rgba(180,200,225,0.3);
+        }
+
+        .collection-dot.collected::after {
+            content: '✓';
+            position: absolute;
+            bottom: -6px;
+            right: -6px;
+            font-size: 10px;
+            background: var(--point);
+            color: #111;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .collection-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gray);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .collection-label span {
+            color: var(--point);
+            font-weight: 600;
+        }
+
+        /* ========== 角色展示网格 ========== */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        /* ========== 角色卡片 ========== */
+        .char-card {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.4s;
+            position: relative;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .char-card:nth-child(1) { animation-delay: 0.15s; }
+        .char-card:nth-child(2) { animation-delay: 0.25s; }
+        .char-card:nth-child(3) { animation-delay: 0.35s; }
+        .char-card:nth-child(4) { animation-delay: 0.45s; }
+        .char-card:nth-child(5) { animation-delay: 0.55s; }
+        .char-card:nth-child(6) { animation-delay: 0.65s; }
+
+        .char-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* 每张卡片的强调色 */
+        .char-card[data-member="shotaro"] { --accent: #ff8c7a; }
+        .char-card[data-member="eunseok"] { --accent: #b8d8f0; }
+        .char-card[data-member="sungchan"] { --accent: #ffe5a0; }
+        .char-card[data-member="wonbin"] { --accent: #d4c5f0; }
+        .char-card[data-member="sohee"] { --accent: #ffe066; }
+        .char-card[data-member="anton"] { --accent: #b8e6d0; }
+
+        .char-card:hover {
+            border-color: var(--accent);
+        }
+
+        /* 卡片视觉区 */
+        .char-visual {
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .char-card:hover .char-visual {
+            transform: scale(1.05);
+        }
+
+        /* 互动粒子 */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            animation: particleFly 0.8s ease-out forwards;
+        }
+
+        @keyframes particleFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+        }
+
+        /* 爱心飘出 */
+        .heart-float {
+            position: absolute;
+            pointer-events: none;
+            font-size: 24px;
+            animation: heartUp 1.5s ease-out forwards;
+            z-index: 5;
+        }
+
+        @keyframes heartUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            30% { opacity: 1; transform: translateY(-40px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-120px) scale(0.3); }
+        }
+
+        /* 卡片信息区 */
+        .char-info {
+            padding: 24px 22px;
+            text-align: center;
+        }
+
+        .char-member-name {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent, var(--point));
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .char-doll-name {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .char-tagline {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* 卡片底部操作 */
+        .char-actions {
+            display: flex;
+            border-top: 1px solid var(--line);
+        }
+
+        .char-action-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+        }
+
+        .char-action-btn:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--accent, var(--white));
+        }
+
+        .char-action-btn + .char-action-btn {
+            border-left: 1px solid var(--line);
+        }
+
+        .char-action-btn.cuddle-btn:hover {
+            color: #ff9999;
+        }
+        .char-action-btn.feed-btn:hover {
+            color: #ffcc66;
+        }
+        .char-action-btn.play-btn:hover {
+            color: #99ccff;
+        }
+
+        /* ========== 弹窗 - 玩偶特写 ========== */
+        .doll-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .doll-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .doll-modal {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 28px;
+            max-width: 500px;
+            width: 90%;
+            padding: 40px 28px;
+            text-align: center;
+            position: relative;
+            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .doll-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--gray);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .doll-modal-close:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .modal-doll-emoji {
+            font-size: 120px;
+            display: block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .modal-doll-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 12px 0 4px;
+            color: var(--white);
+        }
+
+        .modal-doll-member {
+            font-size: 13px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .modal-doll-desc {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-interact-hint {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px dashed var(--line);
+            color: var(--gray);
+            font-size: 11px;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        /* ========== 隐藏彩蛋提示 ========== */
+        .easter-egg-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: var(--card);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 20px 36px;
+            border-radius: 20px;
+            font-size: 18px;
+            letter-spacing: 3px;
+            z-index: 99999;
+            pointer-events: none;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        .easter-egg-toast.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .easter-egg-toast .egg-emoji {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ========== 全局特效 ========== */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            font-size: 24px;
+            animation: confettiFall 2s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Toast */
+        .game-toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--card);
+            border: 1.5px solid var(--point);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 99997;
+            pointer-events: none;
+        }
+
+        .game-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 页脚 */
+        .park-footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 2px;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 30px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            .park-header h1 {
+                font-size: 30px;
+                letter-spacing: 3px;
+            }
+            .char-visual {
+                height: 200px;
+                font-size: 90px;
+            }
+            .char-doll-name {
+                font-size: 20px;
+            }
+            .collection-dot {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav>
+        <div class="logo">RIIZE</div>
+        <ul class="menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="index.html#member">MEMBER</a></li>
+            <li><a href="index.html#album">ALBUM</a></li>
+            <li><a href="index.html#gallery">GALLERY</a></li>
+            <li><a href="index.html#mv">MV</a></li>
+            <li><a href="untitled1.html">
+                <div class="star-icon"></div>
+            </a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== Toast提示 ==================== -->
+    <div class="game-toast" id="gameToast"></div>
+    <div class="easter-egg-toast" id="easterEggToast"></div>
+
+    <!-- ==================== 玩偶特写弹窗 ==================== -->
+    <div class="doll-modal-overlay" id="dollModalOverlay">
+        <div class="doll-modal" id="dollModal">
+            <!-- JS动态填充 -->
+        </div>
+    </div>
+
+    <!-- ==================== 主内容 ==================== -->
+    <div class="park-wrapper">
+
+        <!-- 头部 -->
+        <div class="park-header">
+            <span class="park-logo" id="parkLogo" title="点我试试看！">🎪</span>
+            <h1>WE LITTLE RIIZE</h1>
+            <p class="subtitle">✦ 官方玩偶互动乐园 · 点击角色一起玩耍吧 ✦</p>
+        </div>
+
+        <!-- 收集进度 -->
+        <div class="collection-bar">
+            <span class="collection-label">🎀 玩偶收集 <span id="collectedCount">0</span>/6</span>
+            <div class="collection-dots" id="collectionDots">
+                <!-- JS动态渲染 -->
+            </div>
+            <span class="collection-label" id="collectionStatus">发现更多互动吧~</span>
+        </div>
+
+        <!-- 角色卡片 -->
+        <div class="characters-grid" id="charactersGrid">
+            <!-- JS动态渲染 -->
+        </div>
+
+    </div>
+
+    <!-- 页脚 -->
+    <div class="park-footer">
+        © 2026 RIIZE FANPAGE · WE LITTLE RIIZE DOLL PARK
+    </div>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        (function() {
+            // ============ 角色数据 ============
+            const characters = [
+                {
+                    id: 'shotaro',
+                    memberName: 'SHOTARO · 将太郎',
+                    dollName: '栗子扣',
+                    emoji: '🐻',
+                    accentColor: '#ff8c7a',
+                    bgGradient: 'linear-gradient(135deg, #2a1a1a, #1a1212)',
+                    tagline: '红色小熊，温暖又可靠',
+                    description: '栗子扣是一只红色的可爱小熊，由将太郎亲手设计。名字来自BRI-chan和日文的结合，像栗子一样小巧圆润，扣在你心上就再也拿不下来。它总是安静地陪在主人身边，偶尔会偷偷给你比个心。',
+                    interactions: {
+                        cuddle: ['抱抱栗子扣！毛茸茸的，好温暖~ 🧸', '栗子扣蹭了蹭你的手心 🤎', '它害羞地把脸埋进了绒毛里...'],
+                        feed: ['喂栗子扣吃了小饼干 🍪', '它开心地晃了晃耳朵！', '栗子扣把一半饼干分给了你~'],
+                        play: ['和栗子扣玩捉迷藏！', '找到它了！躲在沙发后面 🛋️', '栗子扣笑得好开心~']
+                    }
+                },
+                {
+                    id: 'eunseok',
+                    memberName: 'EUNSEOK · 宋银硕',
+                    dollName: '宋龙石',
+                    emoji: '🪨',
+                    accentColor: '#b8d8f0',
+                    bgGradient: 'linear-gradient(135deg, #1a1a2a, #121a22)',
+                    tagline: '一颗小石头，沉稳又可爱',
+                    description: '宋龙石是一只小恐龙形状的石头生物，名字结合了银硕的姓氏和韩语"石头"的发音。它外表看起来硬邦邦的，其实内心超级柔软。生气的时候会变成圆圆的石头球滚来滚去。',
+                    interactions: {
+                        cuddle: ['轻轻抱住宋龙石 🪨', '石头表面暖暖的，原来是太阳晒过的温度', '它发出咕噜咕噜的声音，表示很开心~'],
+                        feed: ['给了宋龙石一颗糖 🍬', '石头裂开一条缝，把糖"吃"了进去！', '裂缝变成了爱心的形状~ 💙'],
+                        play: ['和宋龙石玩滚石头的游戏！', '它滚得好快！差点追不上 🏃', '最后稳稳停在你脚边，累得直喘气~']
+                    }
+                },
+                {
+                    id: 'sungchan',
+                    memberName: 'SUNGCHAN · 郑成灿',
+                    dollName: '乌拉鹿',
+                    emoji: '🦌',
+                    accentColor: '#ffe5a0',
+                    bgGradient: 'linear-gradient(135deg, #2a2218, #1a1a14)',
+                    tagline: '肌肉小鹿，脸是天使身材是魔鬼',
+                    description: '乌拉鹿是成灿设计的小鹿角色，拥有天使般可爱的脸蛋和让人意想不到的健硕身材。它每天都在举铁锻炼，但最喜欢的其实是被人摸摸头。粉丝们称它为"脸仙女身材樵夫"。',
+                    interactions: {
+                        cuddle: ['摸了摸乌拉鹿的头 🦌', '它害羞地低了低头，耳朵轻轻抖动', '突然展示了一下肱二头肌💪 "看我的训练成果！"'],
+                        feed: ['给乌拉鹿递了蛋白粉奶昔 🥤', '它一口干完，浑身充满了能量！', '当场做了十个俯卧撑给你看...'],
+                        play: ['乌拉鹿邀请你去健身房！', '它轻松举起了超重的杠铃 🏋️', '然后转头对你眨眨眼，脸又变回天使模式~']
+                    }
+                },
+                {
+                    id: 'wonbin',
+                    memberName: 'WONBIN · 朴元彬',
+                    dollName: '兔喵鸭',
+                    emoji: '🐱',
+                    accentColor: '#d4c5f0',
+                    bgGradient: 'linear-gradient(135deg, #1a1428, #181a24)',
+                    tagline: '猫兔鸭三合一，喵喵嘎嘎',
+                    description: '兔喵鸭是元彬创造的奇妙生物——同时拥有猫的高冷、兔的软萌和鸭子的憨态。它有时候优雅地舔爪子，有时候又突然嘎嘎乱叫。没有人知道它下一秒会用什么形态出现。',
+                    interactions: {
+                        cuddle: ['想抱抱兔喵鸭...', '它先用猫的眼神审视了你3秒', '然后突然变成兔子模式，疯狂蹭你！🐰💜'],
+                        feed: ['给兔喵鸭端来一碗食物', '猫模式：闻了闻，优雅地走开了 😼', '鸭模式：嘎嘎嘎冲回来一口气吃完！🦆'],
+                        play: ['拿出逗猫棒！', '猫模式启动，眼睛瞪得圆圆的 👀', '突然兔模式觉醒，蹦蹦跳跳追着跑~']
+                    }
+                },
+                {
+                    id: 'sohee',
+                    memberName: 'SOHEE · 李炤熙',
+                    dollName: '豆小兵',
+                    emoji: '🐤',
+                    accentColor: '#ffe066',
+                    bgGradient: 'linear-gradient(135deg, #2a2410, #1a1a10)',
+                    tagline: '英国卫兵小鸡，呆萌又倔强',
+                    description: '豆小兵是一只穿着英国卫兵制服的小鸡，表情永远是一副严肃又懵懂的样子。它是全系列最出圈的角色，因为品控过于"随缘"——每一只豆小兵长得都不太一样，有的歪嘴有的斜眼，反而让粉丝更爱它了。',
+                    interactions: {
+                        cuddle: ['想抱抱豆小兵...', '它挺直了腰板，努力维持卫兵的威严 🫡', '但身体还是诚实地往你怀里靠了靠~'],
+                        feed: ['给了豆小兵一颗豆子 🫘', '它用最严肃的表情啃了起来', '吃完了还不忘敬个礼："报告！已消灭！"'],
+                        play: ['对豆小兵喊了"立正！"', '它立刻站得笔直，但帽子歪了 👒', '你帮它正了正帽子，它偷偷笑了~']
+                    }
+                },
+                {
+                    id: 'anton',
+                    memberName: 'ANTON · 李灿荣',
+                    dollName: '汪汪龙',
+                    emoji: '🐶',
+                    accentColor: '#b8e6d0',
+                    bgGradient: 'linear-gradient(135deg, #14241c, #101a16)',
+                    tagline: '恐龙小狗，史上最萌守护者',
+                    description: '汪汪龙是灿荣设计的小狗龙，结合了狗狗的忠诚热情和恐龙的守护力量。它虽然个头小，但会勇敢地保护主人。平时最喜欢摇尾巴和追自己的尾巴转圈圈，转晕了就啪嗒一下倒在地上。',
+                    interactions: {
+                        cuddle: ['张开双臂迎接汪汪龙！', '它飞快地摇着尾巴冲过来 🐕', '扑进你怀里后满足地叹了口气~'],
+                        feed: ['拿出汪汪龙最喜欢的零食', '它坐下来乖乖等着，尾巴摇成了螺旋桨 🚁', '"嗷呜~" 一口吃掉，还舔了舔你的手'],
+                        play: ['拿出飞盘准备和汪汪龙玩！', '它蹦蹦跳跳地追着飞盘跑 🥏', '跳得不够高没接到，但假装接到了，得意地走回来~']
+                    }
+                }
+            ];
+
+            // ============ 状态管理 ============
+            const STORAGE_KEY = 'riize_doll_park_data';
+
+            let parkData = {
+                collected: [],           // 已收集（互动过的角色id）
+                interactionCount: {},    // 每个角色的互动次数 { shotaro: 5, eunseok: 3, ... }
+                totalCuddles: 0,
+                easterEggFound: false,
+            };
+
+            function loadData() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    try {
+                        parkData = { ...parkData, ...JSON.parse(stored) };
+                    } catch(e) {}
+                }
+            }
+
+            function saveData() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(parkData));
+            }
+
+            // ============ Toast ============
+            function showToast(msg) {
+                const t = document.getElementById('gameToast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(t._timer);
+                t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+            }
+
+            // ============ 收集进度更新 ============
+            function updateCollection() {
+                const count = parkData.collected.length;
+                document.getElementById('collectedCount').textContent = count;
+
+                // 更新收集点
+                const dotsContainer = document.getElementById('collectionDots');
+                dotsContainer.innerHTML = characters.map(c => `
+                    <div class="collection-dot ${parkData.collected.includes(c.id) ? 'collected' : ''}" 
+                         title="${c.dollName}"
+                         ${parkData.collected.includes(c.id) ? `onclick="window._showDollDetail('${c.id}')"` : ''}>
+                        ${parkData.collected.includes(c.id) ? c.emoji : '?'}
+                    </div>
+                `).join('');
+
+                // 更新状态提示
+                const statusEl = document.getElementById('collectionStatus');
+                if (count === 0) {
+                    statusEl.textContent = '和玩偶互动来收集它们吧~';
+                } else if (count < 6) {
+                    statusEl.textContent = `还差 ${6 - count} 只就集齐啦！`;
+                } else {
+                    statusEl.textContent = '🏆 全员集合！你是真正的BRIIZE！';
+                    statusEl.style.color = '#ffd700';
+                }
+
+                // 首次集齐彩蛋
+                if (count === 6 && !parkData.easterEggFound) {
+                    parkData.easterEggFound = true;
+                    saveData();
+                    setTimeout(() => {
+                        showEasterEgg('🎉🏆🎉', '恭喜集齐全部6只玩偶！\n你是WE LITTLE RIIZE的荣誉收藏家！');
+                        spawnConfetti();
+                    }, 600);
+                }
+            }
+
+            // ============ 彩蛋弹窗 ============
+            function showEasterEgg(emoji, msg) {
+                const el = document.getElementById('easterEggToast');
+                el.innerHTML = `<span class="egg-emoji">${emoji}</span>${msg}`;
+                el.classList.add('show');
+                setTimeout(() => el.classList.remove('show'), 3000);
+            }
+
+            // ============ 彩带特效 ============
+            function spawnConfetti() {
+                const emojis = ['🎉', '✨', '🌟', '💫', '🎀', '💝', '🧸', '🎪', '💖', '🏆'];
+                for (let i = 0; i < 40; i++) {
+                    setTimeout(() => {
+                        const piece = document.createElement('span');
+                        piece.className = 'confetti-piece';
+                        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                        piece.style.fontSize = (16 + Math.random() * 30) + 'px';
+                        document.body.appendChild(piece);
+                        setTimeout(() => piece.remove(), 3000);
+                    }, i * 50);
+                }
+            }
+
+            // ============ 粒子特效（卡片内） ============
+            function spawnParticles(container, x, y, emojis) {
+                for (let i = 0; i < 8; i++) {
+                    const particle = document.createElement('span');
+                    particle.className = 'particle';
+                    particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.setProperty('--dx', (Math.random() - 0.5) * 120 + 'px');
+                    particle.style.setProperty('--dy', (Math.random() - 0.5) * 120 + 'px');
+                    container.appendChild(particle);
+                    setTimeout(() => particle.remove(), 800);
+                }
+            }
+
+            // ============ 爱心飘出特效 ============
+            function spawnHearts(container, x, y) {
+                const hearts = ['💕', '💖', '💗', '💝', '💜', '🩷', '❤️', '💛'];
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('span');
+                        heart.className = 'heart-float';
+                        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.left = (x + (Math.random() - 0.5) * 80) + 'px';
+                        heart.style.top = y + 'px';
+                        container.appendChild(heart);
+                        setTimeout(() => heart.remove(), 1500);
+                    }, i * 100);
+                }
+            }
+
+            // ============ 渲染角色卡片 ============
+            function renderCharacters() {
+                const grid = document.getElementById('charactersGrid');
+                grid.innerHTML = characters.map(c => {
+                    const isCollected = parkData.collected.includes(c.id);
+                    const count = parkData.interactionCount[c.id] || 0;
+                    return `
+                        <div class="char-card" 
+                             data-member="${c.id}" 
+                             id="card-${c.id}"
+                             style="${isCollected ? 'border-color: ' + c.accentColor + ';' : ''}">
+                            <div class="char-visual" 
+                                 style="background:${c.bgGradient};"
+                                 id="visual-${c.id}">
+                                <span style="cursor:pointer;transition:0.3s;" 
+                                      id="emoji-${c.id}"
+                                      onclick="window._interactCard(event, '${c.id}', 'click')">
+                                    ${c.emoji}
+                                </span>
+                            </div>
+                            <div class="char-info">
+                                <div class="char-member-name">${c.memberName}</div>
+                                <div class="char-doll-name">${c.dollName}</div>
+                                <div class="char-tagline">${c.tagline}</div>
+                                ${count > 0 ? `<div style="font-size:10px;color:var(--gray);margin-top:6px;letter-spacing:1px;">已互动 ${count} 次</div>` : ''}
+                            </div>
+                            <div class="char-actions">
+                                <button class="char-action-btn cuddle-btn" 
+                                        onclick="window._interactCard(event, '${c.id}', 'cuddle')"
+                                        title="抱抱">🤗</button>
+                                <button class="char-action-btn feed-btn" 
+                                        onclick="window._interactCard(event, '${c.id}', 'feed')"
+                                        title="喂食">🍪</button>
+                                <button class="char-action-btn play-btn" 
+                                        onclick="window._interactCard(event, '${c.id}', 'play')"
+                                        title="玩耍">🎾</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ============ 互动处理 ============ 
+            function handleInteraction(charId, actionType, event) {
+                const char = characters.find(c => c.id === charId);
+                if (!char) return;
+
+                // 初始化互动计数
+                if (!parkData.interactionCount[charId]) {
+                    parkData.interactionCount[charId] = 0;
+                }
+                parkData.interactionCount[charId]++;
+
+                // 首次互动 = 收集
+                if (!parkData.collected.includes(charId)) {
+                    parkData.collected.push(charId);
+                    showToast(`🎀 获得新玩偶：${char.dollName}！`);
+                    // 爱心特效
+                    if (event) {
+                        const visual = document.getElementById('visual-' + charId);
+                        const rect = visual.getBoundingClientRect();
+                        spawnHearts(visual, event.clientX - rect.left, event.clientY - rect.top);
+                    }
+                }
+
+                // 累计亲密度
+                if (actionType === 'cuddle') parkData.totalCuddles++;
+
+                saveData();
+                updateCollection();
+                renderCharacters();
+
+                // 显示互动文字
+                const interactions = char.interactions[actionType];
+                const msg = interactions[Math.floor(Math.random() * interactions.length)];
+                showToast(msg);
+
+                // 粒子特效
+                if (event) {
+                    const visual = document.getElementById('visual-' + charId);
+                    const rect = visual.getBoundingClientRect();
+                    spawnParticles(visual, event.clientX - rect.left, event.clientY - rect.top, 
+                        ['✨', '💫', '⭐', '🌟', '💖', char.emoji]);
+                }
+
+                // 摇动emoji
+                const emojiEl = document.getElementById('emoji-' + charId);
+                if (emojiEl) {
+                    emojiEl.style.animation = 'wiggle 0.5s ease';
+                    setTimeout(() => emojiEl.style.animation = '', 500);
+                }
+
+                // 隐藏彩蛋：与乌拉鹿玩耍10次触发
+                if (charId === 'sungchan' && actionType === 'play' && parkData.interactionCount[charId] === 10) {
+                    setTimeout(() => {
+                        showEasterEgg('💪🦌', '乌拉鹿展示了他的训练成果！\n肱二头肌又大了一圈！');
+                    }, 800);
+                }
+
+                // 隐藏彩蛋：豆小兵喂食15次触发歪脸梗
+                if (charId === 'sohee' && actionType === 'feed' && parkData.interactionCount[charId] === 15) {
+                    setTimeout(() => {
+                        showEasterEgg('🐤😵', '豆小兵吃了太多豆子...\n嘴巴歪了！变成限定歪脸版！');
+                    }, 800);
+                }
+
+                // 隐藏彩蛋：兔喵鸭互动20次触发三形态切换
+                if (charId === 'wonbin' && parkData.interactionCount[charId] === 20) {
+                    setTimeout(() => {
+                        showEasterEgg('🐱🐰🦆', '兔喵鸭解锁了隐藏形态！\n现在它会根据心情自由切换猫/兔/鸭模式！');
+                    }, 800);
+                }
+            }
+
+            // ============ 点击emoji展示弹窗 ============
+            function showDollDetail(charId) {
+                const char = characters.find(c => c.id === charId);
+                if (!char) return;
+
+                const modal = document.getElementById('dollModal');
+                const count = parkData.interactionCount[charId] || 0;
+
+                modal.innerHTML = `
+                    <button class="doll-modal-close" onclick="window._closeDollModal()">✕</button>
+                    <span class="modal-doll-emoji">${char.emoji}</span>
+                    <div class="modal-doll-title">${char.dollName}</div>
+                    <div class="modal-doll-member">${char.memberName}</div>
+                    <p class="modal-doll-desc">${char.description}</p>
+                    <div class="modal-interact-hint">
+                        💬 已互动 ${count} 次 · 
+                        试试下方的 🤗🍪🎾 按钮和我玩耍吧
+                    </div>
+                `;
+
+                document.getElementById('dollModalOverlay').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDollModal() {
+                document.getElementById('dollModalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // ============ 点击顶部Logo彩蛋 ============ 
+            let logoClickCount = 0;
+            document.getElementById('parkLogo').addEventListener('click', function() {
+                logoClickCount++;
+                this.style.animation = 'wiggle 0.5s ease';
+                setTimeout(() => this.style.animation = 'float 3s ease-in-out infinite', 500);
+
+                if (logoClickCount === 5) {
+                    showEasterEgg('🎪✨', '你发现了秘密！\n欢迎来到WE LITTLE RIIZE的秘密乐园~');
+                }
+                if (logoClickCount === 10) {
+                    parkData.coins = (parkData.coins || 0) + 50;
+                    saveData();
+                    showEasterEgg('🪙🎁', '超级隐藏彩蛋！\n获得 50 枚乐园金币！');
+                    logoClickCount = 0;
+                }
+            });
+
+            // ============ 弹窗遮罩点击关闭 ============
+            document.getElementById('dollModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeDollModal();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeDollModal();
+            });
+
+            // ============ 全局函数暴露 ============
+            window._interactCard = function(event, charId, actionType) {
+                event.stopPropagation();
+                handleInteraction(charId, actionType, event);
+            };
+            window._showDollDetail = showDollDetail;
+            window._closeDollModal = closeDollModal;
+
+            // 卡片点击打开详情
+            document.addEventListener('click', function(e) {
+                const card = e.target.closest('.char-card');
+                if (card && !e.target.closest('button') && !e.target.closest('[onclick]')) {
+                    const charId = card.dataset.member;
+                    if (charId) showDollDetail(charId);
+                }
+            });
+
+            // ============ 初始化 ============
+            function init() {
+                loadData();
+                renderCharacters();
+                updateCollection();
+            }
+
+            init();
+            console.log('🎪 WE LITTLE RIIZE 玩偶乐园已开启！');
+            console.log('   - 6只官方玩偶等你来互动');
+            console.log('   - 点击卡片打开详情');
+            console.log('   - 🤗🍪🎾 三种互动方式');
+            console.log('   - 隐藏彩蛋等你发现');
+        })();
+    </script>
+
+</body>
+</html>
+</body>
+</html>

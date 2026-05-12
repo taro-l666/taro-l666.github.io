@@ -1,0 +1,923 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>无标题文档</title>
+<link href="css/style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIIZE | WHO IS YOUR RIIZE MEMBER?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+
+       
+
+        /* ========== 测试主体区域 ========== */
+        .test-wrapper {
+            padding: 120px 5% 60px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        /* 头部介绍 */
+        .test-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .test-header .badge {
+            display: inline-block;
+            padding: 8px 22px;
+            border: 1px solid var(--line);
+            border-radius: 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--point);
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .test-header h1 {
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .test-header p {
+            color: var(--gray);
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        /* 进度条 */
+        .progress-wrap {
+            margin-bottom: 40px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8899b0, var(--point));
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+
+        /* 问题卡片 */
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 40px 36px;
+            margin-bottom: 28px;
+            transition: 0.35s;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .question-card:hover {
+            border-color: rgba(180, 200, 225, 0.35);
+            box-shadow: 0 8px 30px var(--hover-glow);
+        }
+
+        .q-number {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--point);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .q-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+            color: var(--white);
+            line-height: 1.5;
+        }
+
+        /* 选项 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.015);
+            transition: 0.25s;
+            position: relative;
+        }
+
+        .option-label:hover {
+            border-color: #556;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .option-label input[type="radio"] {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--line);
+            flex-shrink: 0;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-custom::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--point);
+            transform: scale(0);
+            transition: 0.25s;
+        }
+
+        .option-label input[type="radio"]:checked~.radio-custom {
+            border-color: var(--point);
+            box-shadow: 0 0 10px rgba(200, 215, 235, 0.3);
+        }
+
+        .option-label input[type="radio"]:checked~.radio-custom::after {
+            transform: scale(1);
+        }
+
+        .option-label:has(input[type="radio"]:checked) {
+            border-color: rgba(180, 200, 225, 0.5);
+            background: rgba(180, 200, 225, 0.06);
+        }
+
+        .option-text {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            color: #ccc;
+            transition: 0.25s;
+            line-height: 1.4;
+        }
+
+        .option-label:has(input[type="radio"]:checked) .option-text {
+            color: #fff;
+        }
+
+        /* 按钮 */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--white);
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            border-color: var(--point);
+            background: #1e1e1e;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            border-color: var(--point);
+            color: var(--point);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #222;
+            box-shadow: 0 6px 24px var(--hover-glow);
+        }
+
+        /* ========== 结果卡片 ========== */
+        .result-wrap {
+            display: none;
+            text-align: center;
+            animation: fadeUp 0.7s ease;
+        }
+
+        .result-wrap.show {
+            display: block;
+        }
+
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 48px 32px;
+            margin: 30px 0;
+            transition: 0.4s;
+            box-shadow: 0 0 60px rgba(180, 200, 225, 0.04);
+        }
+
+        .result-card:hover {
+            border-color: rgba(180, 200, 225, 0.4);
+        }
+
+        .result-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--point);
+            box-shadow: 0 0 30px rgba(180, 200, 225, 0.2);
+            margin-bottom: 20px;
+            background: #1a1a1a;
+        }
+
+        .result-name {
+            font-size: 36px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .result-stage {
+            font-size: 14px;
+            color: var(--point);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .result-desc {
+            color: var(--gray);
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 2;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .result-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .result-tag {
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            border: 1px solid var(--line);
+            color: #aaa;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .retake-btn {
+            margin-top: 10px;
+        }
+
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .question-card {
+                padding: 28px 20px;
+            }
+            .q-title {
+                font-size: 17px;
+            }
+            .result-name {
+                font-size: 28px;
+            }
+            .menu {
+                gap: 16px;
+            }
+            .menu a {
+                font-size: 11px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .test-header h1 {
+                font-size: 26px;
+            }
+            nav {
+                padding: 16px 4%;
+            }
+            .option-label {
+                padding: 14px 16px;
+            }
+            .option-text {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+   <nav>
+    <div class="logo">RIIZE</div>
+    <ul class="menu">
+        <li><a href="index.html">HOME</a></li>
+      <li><a href="index.html">MEMBER</a ></li>
+        <li><a href="index.html">ALBUM</a ></li>
+        <li><a href="index.html">GALLERY</a ></li>
+        <li><a href="index.html">MV</a ></li>
+	  <li><a href="untitled1.html">
+		  <div class="star-icon"></div>
+		</a></li>
+    
+    </ul>
+</nav>
+
+    <!-- ==================== 测试主体 ==================== -->
+    <div class="test-wrapper" id="home">
+
+        <!-- 介绍头部 -->
+        <div class="test-header" id="test">
+            <div class="badge">✦ RIIZE MEMBER TYPE ✦</div>
+            																										
+<h1>WHICH RIIZE<br>MEMBER ARE YOU?</h1>
+            <p>
+                10个灵魂问题，探索你内心深处<br>
+                与哪位RIIZE成员最相似。<br>
+                准备好了吗？让我们开始吧。
+            </p>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-wrap">
+            <div class="progress-text">
+                <span id="progressLabel">0 / 10</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- 问题区域 -->
+        <div id="questionsContainer">
+            <!-- 由JS动态渲染 -->
+        </div>
+
+        <!-- 按钮区域 -->
+        <div class="btn-row" id="btnRow">
+            <button class="btn" id="prevBtn" style="display:none;">← 上一题</button>
+            <button class="btn btn-primary" id="nextBtn">下一题 →</button>
+            <button class="btn" id="submitBtn" style="display:none;">查看结果 →</button>
+        </div>
+
+        <!-- 结果区域 -->
+        <div class="result-wrap" id="resultWrap">
+            <div class="result-card" id="resultCard">
+                <!-- JS动态填充 -->
+            </div>
+            <button class="btn btn-primary retake-btn" id="retakeBtn">重新测试 ↻</button>
+        </div>
+
+    </div>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer>
+        © 2026 RIIZE FANPAGE · WHICH RIIZE MEMBER ARE YOU?
+    </footer>
+
+    <script>
+        (function() {
+            // ============ 题目数据 ============
+            const questions = [{
+                id: 1,
+                title: "周末的午后，你更倾向于怎么度过？",
+                options: [
+                    { text: "一个人待在房间里听音乐、看电影，享受独处时光", scores: { WONBIN: 3, EUNSEOK: 1,
+                            ANTON: 1 } },
+                    { text: "约上三五好友去逛街、吃饭，热闹地聚在一起", scores: { SUNGCHAN: 3, SOHEE: 2,
+                        SHOTARO: 1 } },
+                    { text: "去舞蹈室练舞或者去健身房运动，挥洒汗水", scores: { SHOTARO: 3, SUNGCHAN: 2,
+                            ANTON: 1 } },
+                    { text: "在家研究新的菜谱，给自己做一顿精致的料理", scores: { EUNSEOK: 3, SOHEE: 1,
+                        WONBIN: 1 } },
+                ]
+            }, {
+                id: 2,
+                title: "朋友突然遇到烦心事向你倾诉，你会怎么做？",
+                options: [
+                    { text: "安静倾听，然后温柔地给出理性的建议", scores: { EUNSEOK: 3, WONBIN: 2,
+                        SHOTARO: 1 } },
+                    { text: "先给对方一个大大的拥抱，再说些鼓励的话", scores: { SOHEE: 3, ANTON: 2,
+                            SUNGCHAN: 1 } },
+                    { text: "立刻调动气氛，讲笑话或拉他出去玩，让他开心起来", scores: { SUNGCHAN: 3, SOHEE: 2,
+                            ANTON: 1 } },
+                    { text: "默默陪在身边，一起散步或喝杯咖啡，不需要太多语言", scores: { WONBIN: 3, SHOTARO: 2,
+                            EUNSEOK: 1 } },
+                ]
+            }, {
+                id: 3,
+                title: "在团队合作中，你通常扮演什么角色？",
+                options: [
+                    { text: "组织者——主动分配任务，确保每个环节顺利进行", scores: { EUNSEOK: 3, SUNGCHAN: 1,
+                            WONBIN: 1 } },
+                    { text: "创意者——喜欢提出新点子，脑洞大开带动氛围", scores: { SOHEE: 3, ANTON: 2,
+                        SHOTARO: 1 } },
+                    { text: "执行者——脚踏实地，把分配到的任务做到最好", scores: { SHOTARO: 3, WONBIN: 2,
+                            EUNSEOK: 1 } },
+                    { text: "凝聚者——关心每个人的状态，调解矛盾调和气氛", scores: { SUNGCHAN: 3, ANTON: 2,
+                            SOHEE: 1 } },
+                ]
+            }, {
+                id: 4,
+                title: "如果要选择一种超能力，你最想要哪种？",
+                options: [
+                    { text: "瞬间移动——自由自在地去任何想去的地方", scores: { SUNGCHAN: 3, ANTON: 2,
+                        SHOTARO: 1 } },
+                    { text: "读心术——能看懂别人内心真实的想法", scores: { WONBIN: 3, EUNSEOK: 2,
+                            SOHEE: 1 } },
+                    { text: "治愈力——能够治愈他人身体和心灵上的伤痛", scores: { EUNSEOK: 3, SOHEE: 2,
+                            ANTON: 1 } },
+                    { text: "时间暂停——在关键时刻能多给自己一些准备时间", scores: { SHOTARO: 3, WONBIN: 2,
+                            SUNGCHAN: 1 } },
+                ]
+            }, {
+                id: 5,
+                title: "站在舞台上/众人面前时，你的第一反应是？",
+                options: [
+                    { text: "深呼吸，专注在自己的表演上，把紧张转化为动力", scores: { SHOTARO: 3, WONBIN: 2,
+                            EUNSEOK: 1 } },
+                    { text: "兴奋！很享受被注视的感觉，越多人看越来劲", scores: { SUNGCHAN: 3, SOHEE: 2,
+                            ANTON: 1 } },
+                    { text: "先微微紧张，但看到熟悉的面孔就会慢慢放松下来", scores: { ANTON: 3, SOHEE: 2,
+                            SHOTARO: 1 } },
+                    { text: "从容淡定，提前做好充分准备所以没什么好怕的", scores: { EUNSEOK: 3, WONBIN: 2,
+                            SUNGCHAN: 1 } },
+                ]
+            }, {
+                id: 6,
+                title: "你的朋友们通常会用哪个词来形容你？",
+                options: [
+                    { text: "温暖可靠——像大树一样让人安心", scores: { EUNSEOK: 3, WONBIN: 1, SHOTARO: 1 } },
+                    { text: "活泼可爱——气氛制造者，永远有精力", scores: { SOHEE: 3, ANTON: 2,
+                        SUNGCHAN: 1 } },
+                    { text: "帅气洒脱——自带光芒，走到哪都是焦点", scores: { SUNGCHAN: 3, WONBIN: 1,
+                            SOHEE: 1 } },
+                    { text: "努力坚韧——默默付出，认真起来超有魅力", scores: { SHOTARO: 3, WONBIN: 2,
+                            EUNSEOK: 1 } },
+                ]
+            }, {
+                id: 7,
+                title: "遇到喜欢的人时，你更可能怎么做？",
+                options: [
+                    { text: "主动出击，大方表达自己的好感", scores: { SUNGCHAN: 3, SOHEE: 2, ANTON: 1 } },
+                    { text: "默默关注，在远处守护，等时机成熟再说", scores: { WONBIN: 3, SHOTARO: 2,
+                            EUNSEOK: 1 } },
+                    { text: "用行动表达，比如送小礼物或者为对方做一些事", scores: { EUNSEOK: 3, SHOTARO: 2,
+                            SOHEE: 1 } },
+                    { text: "紧张到不敢对视，但还是会努力靠近一点点", scores: { ANTON: 3, SHOTARO: 2,
+                            WONBIN: 1 } },
+                ]
+            }, {
+                id: 8,
+                title: "旅行时你更注重什么？",
+                options: [
+                    { text: "打卡热门景点和网红店，拍出好看的照片", scores: { SUNGCHAN: 3, SOHEE: 2,
+                        ANTON: 1 } },
+                    { text: "随心所欲地漫步，享受未知的惊喜和偶遇", scores: { ANTON: 3, SHOTARO: 2,
+                            WONBIN: 1 } },
+                    { text: "提前做好详细攻略，吃住行都安排得井井有条", scores: { EUNSEOK: 3, WONBIN: 1,
+                            SHOTARO: 1 } },
+                    { text: "找一个安静的地方，沉浸在当地的风景和氛围里", scores: { WONBIN: 3, EUNSEOK: 2,
+                            SOHEE: 1 } },
+                ]
+            }, {
+                id: 9,
+                title: "如果变成一种动物，你觉得自己最像？",
+                options: [
+                    { text: "猫——优雅独立，有点高冷但熟了之后很粘人", scores: { WONBIN: 3, SHOTARO: 2,
+                            EUNSEOK: 1 } },
+                    { text: "金毛犬——阳光热情，对人友善，永远充满活力", scores: { SUNGCHAN: 3, SOHEE: 2,
+                            ANTON: 1 } },
+                    { text: "小兔子——乖巧可爱，有点容易受惊但很纯真", scores: { ANTON: 3, SOHEE: 2,
+                            SHOTARO: 1 } },
+                    { text: "熊猫——外表温和憨厚，关键时刻却很有力量", scores: { EUNSEOK: 3, SHOTARO: 1,
+                            WONBIN: 1 } },
+                ]
+            }, {
+                id: 10,
+                title: "你觉得自己最大的魅力点是什么？",
+                options: [
+                    { text: "真诚踏实——说到做到，让人觉得可靠", scores: { EUNSEOK: 3, SHOTARO: 2,
+                        WONBIN: 1 } },
+                    { text: "阳光自信——笑容感染力强，让人忍不住亲近", scores: { SUNGCHAN: 3, SOHEE: 2,
+                            ANTON: 1 } },
+                    { text: "独特气质——有点神秘，越了解越被吸引", scores: { WONBIN: 3, SHOTARO: 1,
+                            EUNSEOK: 1 } },
+                    { text: "纯粹热情——对热爱的事情百分百投入，闪闪发光", scores: { SOHEE: 3, ANTON: 2,
+                            SHOTARO: 1 } },
+                ]
+            }];
+
+            // ============ 成员信息 ============
+            const members = {
+                SHOTARO: {
+                    name: "SHOTARO",
+                    nameCN: "将太郎",
+                    stage: "Main Dance · Rap",
+                    desc: "你骨子里有着将太郎般的坚韧与纯粹。平时可能安静内敛，但一旦站在属于自己的舞台上，就会迸发出惊人的能量。你相信努力的意义，每一个默默练习的日夜都在为闪耀的时刻做准备。你是那种越了解越让人着迷的类型。",
+                    tags: ["🐣 努力型天才", "🎧 安静但有力量", "💪 舞台王者", "🌸 害羞但可爱"],
+                    avatar: "imges/5.2.jpg",
+                    emoji: "🐣"
+                },
+                EUNSEOK: {
+                    name: "EUNSEOK",
+                    nameCN: "宋银硕",
+                    stage: "Leader · Vocal",
+                    desc: "你像银硕一样沉稳可靠，是团队中不可或缺的定心丸。你温柔而有力量，总能在别人需要时给予最恰当的帮助。你的稳重不是沉闷，而是一种让人安心的魅力。无论走到哪里，你都是那个被大家依赖的存在。",
+                    tags: ["🌳 温柔稳重", "🫶 可靠的队长", "☕ 理性且温暖", "📋 井井有条"],
+                    avatar: "imges/5.4.jpg",
+                    emoji: "🌳"
+                },
+                SUNGCHAN: {
+                    name: "SUNGCHAN",
+                    nameCN: "郑成灿",
+                    stage: "Rap · Dance",
+                    desc: "你拥有成灿般阳光洒脱的魅力！你自信大方，走到哪里都像一束光。你喜欢热闹、享受生活，朋友们总是被你的笑容感染。你敢于表达自己，对喜欢的人和事从不犹豫。你的存在本身就是一种正能量。",
+                    tags: ["☀️ 阳光自信", "🏃 运动型", "✨ 天生焦点", "🎉 气氛制造者"],
+                    avatar: "imges/5.5.jpg",
+                    emoji: "☀️"
+                },
+                WONBIN: {
+                    name: "WONBIN",
+                    nameCN: "朴元彬",
+                    stage: "Visual · Vocal",
+                    desc: "你散发着元彬般独特的气质。初见时可能有些距离感，但深入了解后会发现你有着丰富的内心世界。你享受独处的宁静，对美有自己独到的理解。你不是刻意保持神秘，只是习惯了用心感受世界。",
+                    tags: ["🌙 安静内敛", "🎨 独特气质", "🐱 猫系魅力", "💭 内心丰富"],
+                    avatar: "imges/5.2jpg",
+                    emoji: "🌙"
+                },
+                SOHEE: {
+                    name: "SOHEE",
+                    nameCN: "李炤熙",
+                    stage: "Vocal · Maknae",
+                    desc: "你充满了炤熙般的热情与灵动！你是朋友中的小太阳，总能用快乐感染身边的人。你对自己热爱的事物投入百分百的热情，那份纯粹让人忍不住想支持你。你相信真诚是最好的语言，用最真实的样子打动人心。",
+                    tags: ["🌟 热情可爱", "🎤 天赋主唱", "💖 真诚纯粹", "🔥 元气满满"],
+                    avatar: "imges/5.6.jpg",
+                    emoji: "🌟"
+                },
+                ANTON: {
+                    name: "ANTON",
+                    nameCN: "李灿荣",
+                    stage: "Vocal · Maknae",
+                    desc: "你有着灿荣般纯真烂漫的灵魂。你保持着一颗赤子之心，对世界充满好奇和善意。你偶尔会有点小紧张，但那份真实和可爱让人忍不住想保护你。你像一块未经雕琢的宝石，纯真中蕴含着无限可能。",
+                    tags: ["🍀 天真烂漫", "👶 忙内魅力", "💎 纯真宝石", "🌱 无限潜力"],
+                    avatar: "imges/5.7.jpg",
+                    emoji: "🍀"
+                }
+            };
+
+            // ============ 状态管理 ============
+            let currentQuestionIndex = 0;
+            let answers = {}; // { questionId: optionIndex }
+            let scores = {}; // { memberKey: totalScore }
+
+            // ============ DOM元素 ============
+            const questionsContainer = document.getElementById('questionsContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnRow = document.getElementById('btnRow');
+            const resultWrap = document.getElementById('resultWrap');
+            const resultCard = document.getElementById('resultCard');
+            const retakeBtn = document.getElementById('retakeBtn');
+            const progressFill = document.getElementById('progressFill');
+            const progressLabel = document.getElementById('progressLabel');
+            const progressPercent = document.getElementById('progressPercent');
+            const testHeader = document.getElementById('test');
+
+            // ============ 渲染问题 ============
+            function renderQuestion(index) {
+                if (index < 0 || index >= questions.length) return;
+                currentQuestionIndex = index;
+                const q = questions[index];
+
+                let html = `
+                    <div class="question-card">
+                        <div class="q-number">QUESTION ${q.id} / ${questions.length}</div>
+                        <div class="q-title">${q.title}</div>
+                        <div class="options">
+                `;
+
+                q.options.forEach((opt, optIndex) => {
+                    const checked = answers[q.id] === optIndex ? 'checked' : '';
+                    html += `
+                        <label class="option-label">
+                            <input type="radio" name="q${q.id}" value="${optIndex}" ${checked} 
+                                   onchange="window.handleAnswer(${q.id}, ${optIndex})">
+                            <span class="radio-custom"></span>
+                            <span class="option-text">${opt.text}</span>
+                        </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+
+                questionsContainer.innerHTML = html;
+
+                // 更新按钮状态
+                updateButtons();
+                updateProgress();
+            }
+
+            // ============ 处理选择 ============
+            window.handleAnswer = function(questionId, optionIndex) {
+                answers[questionId] = optionIndex;
+                updateButtons();
+            };
+
+            // ============ 更新按钮 ============
+            function updateButtons() {
+                const q = questions[currentQuestionIndex];
+                const isAnswered = answers.hasOwnProperty(q.id);
+
+                // 上一题按钮
+                if (currentQuestionIndex === 0) {
+                    prevBtn.style.display = 'none';
+                } else {
+                    prevBtn.style.display = 'inline-block';
+                }
+
+                // 下一题 / 提交按钮
+                if (currentQuestionIndex === questions.length - 1) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                    if (isAnswered) {
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.pointerEvents = 'auto';
+                    } else {
+                        submitBtn.style.opacity = '0.5';
+                        submitBtn.style.pointerEvents = 'auto'; // 允许点击但会提示
+                    }
+                } else {
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                    if (isAnswered) {
+                        nextBtn.style.opacity = '1';
+                        nextBtn.style.pointerEvents = 'auto';
+                    } else {
+                        nextBtn.style.opacity = '0.5';
+                        nextBtn.style.pointerEvents = 'auto';
+                    }
+                }
+            }
+
+            // ============ 更新进度条 ============
+            function updateProgress() {
+                const answeredCount = Object.keys(answers).length;
+                const total = questions.length;
+                const percent = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = percent + '%';
+                progressLabel.textContent = answeredCount + ' / ' + total;
+                progressPercent.textContent = percent + '%';
+            }
+
+            // ============ 计算分数 ============
+            function calculateScores() {
+                scores = {
+                    SHOTARO: 0,
+                    EUNSEOK: 0,
+                    SUNGCHAN: 0,
+                    WONBIN: 0,
+                    SOHEE: 0,
+                    ANTON: 0
+                };
+
+                for (let questionId in answers) {
+                    const optIndex = answers[questionId];
+                    const question = questions.find(q => q.id === parseInt(questionId));
+                    if (!question) continue;
+                    const chosenOption = question.options[optIndex];
+                    if (!chosenOption || !chosenOption.scores) continue;
+
+                    for (let member in chosenOption.scores) {
+                        if (scores.hasOwnProperty(member)) {
+                            scores[member] += chosenOption.scores[member];
+                        }
+                    }
+                }
+            }
+
+            // ============ 获取最高分成员 ============
+            function getTopMember() {
+                let maxScore = -1;
+                let topMembers = [];
+
+                for (let member in scores) {
+                    if (scores[member] > maxScore) {
+                        maxScore = scores[member];
+                        topMembers = [member];
+                    } else if (scores[member] === maxScore) {
+                        topMembers.push(member);
+                    }
+                }
+
+                // 平局时随机选一个
+                const winner = topMembers[Math.floor(Math.random() * topMembers.length)];
+                return winner;
+            }
+
+            // ============ 显示结果 ============
+            function showResult() {
+                // 检查是否全部回答
+                const unanswered = questions.filter(q => !answers.hasOwnProperty(q.id));
+                if (unanswered.length > 0) {
+                    alert('请回答所有问题后再查看结果哦～');
+                    // 跳转到第一个未回答的问题
+                    const firstUnanswered = unanswered[0];
+                    const idx = questions.findIndex(q => q.id === firstUnanswered.id);
+                    if (idx >= 0) {
+                        currentQuestionIndex = idx;
+                        renderQuestion(idx);
+                        questionsContainer.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    return;
+                }
+
+                calculateScores();
+                const topKey = getTopMember();
+                const member = members[topKey];
+
+                // 隐藏问题区域和按钮
+                questionsContainer.style.display = 'none';
+                btnRow.style.display = 'none';
+                document.querySelector('.progress-wrap').style.display = 'none';
+                testHeader.style.display = 'none';
+
+                // 构建结果HTML
+                resultCard.innerHTML = `
+                    <div style="margin-bottom:8px;font-size:40px;">${member.emoji}</div>
+                    <img src="${member.avatar}" alt="${member.name}" class="result-avatar">
+                    <h2 class="result-name">${member.name}</h2>
+                    <p class="result-stage">${member.nameCN} · ${member.stage}</p>
+                    <div class="result-tags">
+                        ${member.tags.map(t => `<span class="result-tag">${t}</span>`).join('')}
+                    </div>
+                    <p class="result-desc">${member.desc}</p>
+                `;
+
+                resultWrap.classList.add('show');
+                resultWrap.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // ============ 事件绑定 ============
+            nextBtn.addEventListener('click', function() {
+                const q = questions[currentQuestionIndex];
+                if (!answers.hasOwnProperty(q.id)) {
+                    // 未选择，提示
+                    alert('请先选择一个选项再继续～');
+                    return;
+                }
+                if (currentQuestionIndex < questions.length - 1) {
+                    renderQuestion(currentQuestionIndex + 1);
+                    questionsContainer.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    renderQuestion(currentQuestionIndex - 1);
+                    questionsContainer.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            submitBtn.addEventListener('click', function() {
+                const q = questions[currentQuestionIndex];
+                if (!answers.hasOwnProperty(q.id)) {
+                    alert('请先回答最后一题再查看结果～');
+                    return;
+                }
+                showResult();
+            });
+
+            retakeBtn.addEventListener('click', function() {
+                // 重置
+                answers = {};
+                scores = {};
+                currentQuestionIndex = 0;
+
+                // 显示回所有元素
+                questionsContainer.style.display = 'block';
+                btnRow.style.display = 'flex';
+                document.querySelector('.progress-wrap').style.display = 'block';
+                testHeader.style.display = 'block';
+                resultWrap.classList.remove('show');
+
+                renderQuestion(0);
+                updateProgress();
+                questionsContainer.scrollIntoView({ behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============ 键盘快捷键 ============
+            document.addEventListener('keydown', function(e) {
+                if (resultWrap.classList.contains('show')) return;
+
+                if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                    e.preventDefault();
+                    const q = questions[currentQuestionIndex];
+                    if (answers.hasOwnProperty(q.id)) {
+                        if (currentQuestionIndex < questions.length - 1) {
+                            nextBtn.click();
+                        } else {
+                            submitBtn.click();
+                        }
+                    }
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevBtn.click();
+                }
+            });
+
+            // ============ 初始化 ============
+            function init() {
+                renderQuestion(0);
+                updateProgress();
+                resultWrap.classList.remove('show');
+                questionsContainer.style.display = 'block';
+                btnRow.style.display = 'flex';
+                document.querySelector('.progress-wrap').style.display = 'block';
+                testHeader.style.display = 'block';
+            }
+
+            init();
+        })();
+    </script>
+
+</body>
+</html>
+</body>
+</html>
